@@ -1649,7 +1649,7 @@
       var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
       var pageW=210,pageH=297,margin=10,usableW=pageW-2*margin,usableH=pageH-2*margin;
       staging=document.createElement('div');
-      staging.style.cssText='position:absolute;left:0;top:0;width:190mm;background:#fff;color:#222;z-index:-1;pointer-events:none;box-sizing:border-box;';
+      staging.style.cssText='position:absolute;left:0;top:0;width:190mm;background:#fff;color:#222;z-index:99998;pointer-events:none;box-sizing:border-box;';
       document.body.appendChild(staging);
       function makeCover(){
         var cover=document.createElement('section');
