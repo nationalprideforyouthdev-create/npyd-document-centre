@@ -61,6 +61,7 @@
       root.appendChild(cover);
       var content=document.createElement('div');
       content.style.cssText='width:100%;box-sizing:border-box;background:#fff;padding:0;';
+      var typeStyle=document.createElement('style');typeStyle.textContent='*{box-sizing:border-box}body{font-family:Arial,sans-serif!important;font-size:10.5pt!important;line-height:1.55!important;color:#263238!important}h1,h2,h3,h4,h5,h6,.wp-block-heading{font-family:Georgia,"Times New Roman",serif!important;color:#173b2b!important;font-weight:700!important;line-height:1.25!important}h1{font-size:25pt!important}h2{font-size:18pt!important;border-bottom:0.6pt solid #bd5b3a!important;padding-bottom:4pt!important}h3{font-size:14pt!important}p,li,td,th{font-family:Arial,sans-serif!important;font-size:10.5pt!important;line-height:1.55!important;color:#263238!important}strong{color:#173b2b!important}';typeStyle.setAttribute('data-style','NPYD-REFERENCE-TYPOGRAPHY-V2');content.appendChild(typeStyle);
       while(clone.firstChild) content.appendChild(clone.firstChild);
       root.appendChild(content);
       document.body.appendChild(root);
