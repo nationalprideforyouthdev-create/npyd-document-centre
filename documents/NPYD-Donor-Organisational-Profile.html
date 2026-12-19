@@ -82,7 +82,7 @@
       var oldCover=clone.querySelector('.sheet.cover');if(oldCover)oldCover.remove();
       root=document.createElement('div');
       root.style.cssText='width:186mm;background:#fff;color:#222;font-family:Arial,sans-serif;box-sizing:border-box;';
-      var titleNode=document.querySelector('.sheet.cover .ct,.top h1,main h1,h1');
+      var titleNode=document.querySelector('.sheet.cover .ct,.top h1,.page header h2,main h2,main h1,h1');
       var title=(titleNode?titleNode.textContent:document.title).replace(/\s+/g,' ').trim();
       if(!title || title.length>110) title=document.title.replace(/\s*[|—–].*$/,'').trim();
       var cover=document.createElement('section');
