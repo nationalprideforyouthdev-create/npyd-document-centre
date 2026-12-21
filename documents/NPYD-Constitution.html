@@ -360,6 +360,11 @@
       var pdf=await loadPdfEngine();
       var clone=document.body.cloneNode(true);
       clone.querySelectorAll('#npyd-pdf-download,.pdf-toolbar,.toolbar,.actions,script,button').forEach(function(n){n.remove();});
+      /* Preserve clause labels as ordinary text in the PDF canvas. html2canvas can omit styled numbering spans, so flatten each label before rendering. */
+      clone.querySelectorAll('p.cl').forEach(function(p){
+        var n=p.querySelector('.cnum');
+        if(n){var label=(n.textContent||'').trim();n.replaceWith(document.createTextNode(label+' '));}
+      });
       var oldCover=clone.querySelector('.sheet.cover');if(oldCover)oldCover.remove();
       root=document.createElement('div');
       root.style.cssText='width:186mm;background:#fff;color:#222;font-family:Arial,sans-serif;box-sizing:border-box;';
