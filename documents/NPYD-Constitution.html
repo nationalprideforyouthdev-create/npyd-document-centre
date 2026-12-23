@@ -34,8 +34,8 @@ body{margin:0;background:#eef1f4;color:var(--ink);font:15px/1.55 Arial,Helvetica
 .toolbar{padding:9px 12px}.toolbar strong{font-size:11px!important;max-width:52%;text-align:left}
 .page,.cover{margin:0;padding:16px 14px;box-shadow:none}
 .cover{min-height:100svh;padding-top:95px;padding-bottom:150px}
-.logo-mark{width:145px;height:145px;margin-bottom:30px}.logo-mark svg{width:100%;height:100%}
-.brand{font-size:18px;letter-spacing:1px}.cover h1{font-size:43px}
+.logo-mark{width:145px;height:145px;margin-bottom:30px}
+.brand{font-size:18px;letter-spacing:1px}.cover h1{font-size:clamp(25px,8vw,34px);letter-spacing:0}
 .cover-footer{min-height:115px}.page{min-height:0}
 .signatures{gap:28px 18px;margin:32px 0 22px}
 }
@@ -51,7 +51,8 @@ body{background:#fff;font-size:11pt}
 .cover .motto{font-size:14pt}
 .cover-footer{bottom:0;min-height:34mm;padding:7mm}
 .page{width:100%;max-width:none;min-height:0;margin:0;padding:3mm 3mm 10mm;box-shadow:none;break-after:auto;page-break-after:auto}
-.page h2{break-after:avoid-page;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}\n.page p{break-inside:avoid;page-break-inside:avoid;orphans:4;widows:4}
+.page h2{break-after:avoid-page;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+.page p{break-inside:avoid;page-break-inside:avoid;orphans:4;widows:4}
 .page p{margin:2px 0;line-height:1.35;orphans:3;widows:3}
 .signatures{break-inside:avoid;page-break-inside:avoid}
 }
