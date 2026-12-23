@@ -64,11 +64,14 @@ body{background:#fff;font-size:11pt}
 <script>
 async function downloadConstitutionPDF_v3(){
   const button=document.getElementById('downloadPdfBtn');
-  const original=button.textContent;
-  button.disabled=true;
-  button.textContent='Preparing PDF with header and footer…';
+  const original=button?button.textContent:'Download PDF';
+  if(button){button.disabled=true;button.textContent='Preparing PDF…';}
   try{
-    if(typeof html2pdf==='undefined') throw new Error('PDF library unavailable');
+    if(typeof html2pdf==='undefined'){
+      if(button) button.textContent='Opening print dialog…';
+      window.print();
+      return;
+    }
     const content=document.createElement('div');
     content.innerHTML=document.body.innerHTML;
     const toolbar=content.querySelector('.toolbar');
@@ -79,38 +82,21 @@ async function downloadConstitutionPDF_v3(){
     content.style.padding='0';
     const cover=content.querySelector('.cover');
     if(cover){
-      cover.style.width='638px';
-      cover.style.height='968px';
-      cover.style.minHeight='968px';
-      cover.style.maxWidth='638px';
-      cover.style.minWidth='638px';
-      cover.style.boxSizing='border-box';
-      cover.style.margin='0';
-      cover.style.padding='95px 52px 110px';
-      cover.style.breakBefore='auto';
-      cover.style.breakAfter='page';
-      cover.style.pageBreakAfter='always';
+      Object.assign(cover.style,{width:'638px',height:'968px',minHeight:'968px',maxWidth:'638px',minWidth:'638px',boxSizing:'border-box',margin:'0',padding:'95px 52px 110px',breakBefore:'auto',breakAfter:'page',pageBreakAfter:'always'});
     }
     const coverFooter=content.querySelector('.cover-footer');
     if(coverFooter){coverFooter.style.minHeight='145px';coverFooter.style.padding='14px';}
     content.querySelectorAll('.page').forEach(page=>{
-      page.style.width='638px';
-      page.style.maxWidth='638px';
-      page.style.minWidth='0';
-      page.style.boxSizing='border-box';
-      page.style.margin='0';
-      page.style.padding='12px 24px';
-      page.style.boxShadow='none';
-      page.style.overflow='visible';
-      page.querySelectorAll('p').forEach(paragraph=>{paragraph.style.breakInside='avoid';paragraph.style.pageBreakInside='avoid';paragraph.style.overflowWrap='normal';paragraph.style.wordBreak='normal';paragraph.style.hyphens='none';});
+      Object.assign(page.style,{width:'638px',maxWidth:'638px',minWidth:'0',boxSizing:'border-box',margin:'0',padding:'12px 24px',boxShadow:'none',overflow:'visible'});
+      page.querySelectorAll('p').forEach(paragraph=>Object.assign(paragraph.style,{breakInside:'avoid',pageBreakInside:'avoid',overflowWrap:'normal',wordBreak:'normal',hyphens:'none'}));
       const heading=page.querySelector('h2');
       if(heading){heading.style.breakAfter='avoid-page';heading.style.pageBreakAfter='avoid';}
     });
     const adoption=content.querySelector('#adoption');
-    if(adoption){adoption.style.breakBefore='page';adoption.style.pageBreakBefore='always';adoption.style.breakInside='auto';adoption.style.pageBreakInside='auto';}
+    if(adoption) Object.assign(adoption.style,{breakBefore:'page',pageBreakBefore:'always',breakInside:'auto',pageBreakInside:'auto'});
     const options={
       margin:[20.5,20.5,20.5,20.5],
-      filename:'NPYDF-Constitution-Header-Footer.pdf',
+      filename:'NPYDF-Constitution.pdf',
       image:{type:'jpeg',quality:0.98},
       html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:638},
       jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
@@ -137,12 +123,19 @@ async function downloadConstitutionPDF_v3(){
       pdf.line(20.5,pageHeight-15,pageWidth-20.5,pageHeight-15);
     }
     pdf.save(options.filename);
-    button.textContent='PDF Downloaded';
+    if(button) button.textContent='PDF Downloaded';
   }catch(error){
-    button.textContent='PDF Export Failed';
-    window.alert('The PDF could not be generated: '+(error&&error.message?error.message:'Unknown error')+'. Please try again.');
+    if(button) button.textContent='Opening print dialog…';
+    window.alert('Automatic PDF download failed. The print window will open; choose “Save as PDF” to save your Constitution. Details: '+(error&&error.message?error.message:'Unknown error'));
+    window.print();
   }finally{
-    setTimeout(()=>{button.disabled=false;button.textContent=original;},3000);
+    if(button) setTimeout(()=>{button.disabled=false;button.textContent=original;},3000);
   }
 }
+window.addEventListener('load',()=>{
+  const params=new URLSearchParams(window.location.search);
+  if(params.get('download')==='pdf0'){
+    setTimeout(()=>downloadConstitutionPDF_v3(),350);
+  }
+});
 </script></body></html>
