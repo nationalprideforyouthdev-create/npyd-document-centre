@@ -40,7 +40,7 @@ body{margin:0;background:#eef1f4;color:var(--ink);font:15px/1.55 Arial,Helvetica
 .signatures{gap:28px 18px;margin:32px 0 22px}
 }
 @media print{
-@page{size:A4;margin:20mm 0 20mm 0}
+@page{size:A4;margin:20.5mm 20.5mm 20.5mm 20.5mm}
 body{background:#fff;font-size:11pt}
 .toolbar{display:none}
 .cover{width:210mm;max-width:none;min-width:210mm;aspect-ratio:auto;height:297mm;min-height:297mm;margin:0;padding:30mm 18mm 42mm;box-shadow:none;break-after:page;page-break-after:always}
@@ -90,7 +90,7 @@ async function downloadConstitutionPDF_v2(){
       page.style.boxShadow='none';
     });
     const options={
-      margin:[20,0,20,0],
+      margin:[20.5,20.5,20.5,20.5],
       filename:'NPYD-Constitution-20mm-Margins.pdf',
       image:{type:'jpeg',quality:0.98},
       html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:794},
