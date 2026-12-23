@@ -86,11 +86,11 @@ async function downloadConstitutionPDF(){
       page.style.width='794px';
       page.style.maxWidth='none';
       page.style.margin='0';
-      page.style.padding='12px 24px 38px';
+      page.style.padding='12px 24px';
       page.style.boxShadow='none';
     });
     const options={
-      margin:0,
+      margin:[0,0,10,0],
       filename:'NPYD-Constitution-Chipata-Edition.pdf',
       image:{type:'jpeg',quality:0.98},
       html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:794},
