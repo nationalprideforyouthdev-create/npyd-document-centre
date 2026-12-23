@@ -62,7 +62,7 @@ async function downloadConstitutionPDF_v3(){
   const button=document.getElementById('downloadPdfBtn');
   const original=button.textContent;
   button.disabled=true;
-  button.textContent='Preparing 20.5mm-margin PDF…';
+  button.textContent='Preparing PDF with header and footer…';
   try{
     if(typeof html2pdf==='undefined') throw new Error('PDF library unavailable');
     const content=document.createElement('div');
@@ -100,14 +100,34 @@ async function downloadConstitutionPDF_v3(){
     });
     const options={
       margin:[20.5,20.5,20.5,20.5],
-      filename:'NPYDF-Constitution-20.5mm-All-Sides.pdf',
+      filename:'NPYDF-Constitution-Header-Footer.pdf',
       image:{type:'jpeg',quality:0.98},
       html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:638},
       jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
       pagebreak:{mode:['css','legacy']}
     };
-    await html2pdf().set(options).from(content).save();
-    button.textContent='20.5mm PDF Downloaded';
+    const worker=html2pdf().set(options).from(content).toPdf();
+    const pdf=await worker.get('pdf');
+    const pageCount=pdf.internal.getNumberOfPages();
+    const pageWidth=pdf.internal.pageSize.getWidth();
+    const pageHeight=pdf.internal.pageSize.getHeight();
+    for(let pageNumber=2;pageNumber<=pageCount;pageNumber++){
+      pdf.setPage(pageNumber);
+      pdf.setFont('helvetica','normal');
+      pdf.setTextColor(25,54,41);
+      pdf.setFontSize(8);
+      pdf.text('Constitution of National Pride For Youth Development',pageWidth/2,12,{align:'center'});
+      pdf.setDrawColor(185,91,59);
+      pdf.setLineWidth(0.25);
+      pdf.line(20.5,15,pageWidth-20.5,15);
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(80,80,80);
+      pdf.text('Building a Pride of Empowered Youths, One Youth at a Time',pageWidth/2,pageHeight-10,{align:'center'});
+      pdf.setDrawColor(185,91,59);
+      pdf.line(20.5,pageHeight-15,pageWidth-20.5,pageHeight-15);
+    }
+    pdf.save(options.filename);
+    button.textContent='PDF Downloaded';
   }catch(error){
     button.textContent='PDF Export Failed';
     window.alert('The PDF could not be generated: '+(error&&error.message?error.message:'Unknown error')+'. Please try again.');
