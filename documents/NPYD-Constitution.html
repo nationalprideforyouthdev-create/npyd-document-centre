@@ -134,7 +134,7 @@ async function downloadConstitutionPDF_v3(){
 }
 window.addEventListener('load',()=>{
   const params=new URLSearchParams(window.location.search);
-  if(params.get('download')==='pdf0'){
+  if(params.get('download')==='pdf0'||params.get('download')==='pdf'){
     setTimeout(()=>downloadConstitutionPDF_v3(),350);
   }
 });
